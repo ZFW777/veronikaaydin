@@ -1,0 +1,581 @@
+/* Vollkorn and Barlow Semi Condensed, both from Google Fonts under the SIL Open Font License 1.1 */
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-sc-500.woff2") format("woff2"); font-display: swap; font-weight: 500; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-sc-600.woff2") format("woff2"); font-display: swap; font-weight: 600; }
+@font-face { font-family: "Vollkorn"; src: url("../fonts/vollkorn.woff2") format("woff2"); font-display: swap; font-weight: 400 900; }
+@font-face { font-family: "Vollkorn"; src: url("../fonts/vollkorn-italic.woff2") format("woff2"); font-display: swap; font-weight: 400 900; font-style: italic; }
+
+:root {
+  --tiefland: #d2e0c3;      /* the green of the lowlands in a school atlas */
+  --wasser: #8cbecd;
+  --beschriftung: #2f6f84;  /* river names on the map */
+  --tinte: #14282c;
+  --tiefsee: #0c4850;
+  --mennige: #c4341c;       /* red lead, the primer on a ship's hull */
+  --rand: max(clamp(1.25rem, 5vw, 4.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --strom: clamp(1.875rem, 8.4vw, 7.25rem);
+}
+* { box-sizing: border-box; }
+/* All sizes hang on this one: on large monitors the whole page grows with the window */
+html { font-size: clamp(100%, min(.94vw, 1.9vh), 187.5%); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--tiefland); color: var(--tinte); font: 400 1.25rem/1.55 "Vollkorn", Georgia, serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--mennige); outline-offset: 3px; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+h1, h2 { font-weight: 800; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; hyphens: manual; }
+h2 { font-size: clamp(2.375rem, 5.2vw, 4.25rem); }
+.ganz { display: inline-block; max-width: 100%; text-wrap: wrap; overflow-wrap: anywhere; }
+p, dd, li, figcaption, blockquote { overflow-wrap: break-word; }
+.din { font-family: "Barlow", Arial, sans-serif; }
+.sprung { position: absolute; left: -62.4375rem; }
+.sprung:focus { left: .75rem; top: .75rem; z-index: 50; padding: .625rem .875rem; background: #fff; }
+
+/* A kilometre board as it stands on the banks of the Rhine: white, black frame, black numerals */
+.tafel { display: inline-block; white-space: nowrap; border: .07em solid #111; background: #fff; color: #111; box-shadow: 0 0 0 .055em #fff; font: 600 1em/1 "Barlow", Arial, sans-serif; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Menu */
+.leiste { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; min-height: 4.75rem; padding: 0 max(var(--rand), calc((100vw - 71.25rem) / 2)); background: var(--tiefland); }
+.name { margin-right: auto; padding: .5rem 0; white-space: nowrap; font: 600 1.625rem/1.1 "Barlow", Arial, sans-serif; text-decoration: none; }
+.menue { display: flex; flex-wrap: wrap; gap: .25rem; font: 500 1.25rem/1 "Barlow", Arial, sans-serif; }
+.menue a { display: flex; align-items: center; min-height: 3rem; padding: 0 .8125rem; white-space: nowrap; text-decoration: none; border-bottom: 3px solid transparent; }
+.menue a:hover, .menue a[aria-expanded="true"] { border-bottom-color: var(--mennige); }
+.menue a[aria-current="true"] { border-bottom-color: var(--tinte); }
+.stand { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 6rem; flex: none; padding: .375rem 0; font-family: "Barlow", Arial, sans-serif; }
+.stand .tafel { min-width: 5.125rem; padding: .07em .2em .17em; font-size: 1.875rem; }
+.stand .wort { font-size: 1.375rem; padding: .27em .2em .4em; }
+.stand span:last-child { margin-top: .3125rem; font-size: .875rem; line-height: 1; white-space: nowrap; }
+.regal { position: absolute; top: 100%; right: max(var(--rand), calc((100vw - 71.25rem) / 2)); display: grid; grid-template-columns: repeat(5, 7.75rem); gap: 1.375rem; padding: 1.5rem 1.625rem 1.25rem; background: #fff; border: 2px solid #111; }
+.regal[hidden] { display: none; }
+.regal a { display: flex; flex-direction: column; gap: .625rem; font: 600 1rem/1.2 "Barlow", Arial, sans-serif; text-decoration: none; overflow-wrap: anywhere; }
+.regal a:hover { text-decoration: underline; }
+.regal .alles a { display: inline-flex; flex-direction: row; align-items: center; min-height: 2.75rem; font-size: 1.0625rem; }
+.regal img { width: 100%; height: 11.6875rem; object-fit: cover; }
+.regal .alles { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 1.875rem; padding-top: .375rem; border-top: 1px solid #111; font-weight: 500; }
+
+/* The river lies under everything and runs through the gaps that the sections leave for it */
+main { position: relative; overflow: hidden; overflow: clip; }
+.rhein { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rhein .wasser { fill: none; stroke: var(--wasser); stroke-width: var(--strom); stroke-linecap: round; stroke-linejoin: round; }
+.rhein text { fill: var(--beschriftung); font: italic 500 calc(var(--strom) * .27) "Vollkorn", serif; letter-spacing: .5em; dominant-baseline: central; }
+.lotse { position: absolute; width: 1px; height: 1px; }
+section { position: relative; z-index: 1; padding: clamp(4rem, 9vw, 8rem) var(--rand); scroll-margin-top: 3.75rem; }
+.innen { position: relative; max-width: 71.25rem; margin: 0 auto; }
+.ufer-links .innen { padding-left: clamp(2.25rem, 17vw, 13.5rem); }
+.ufer-rechts .innen { padding-right: clamp(2.25rem, 17vw, 13.5rem); }
+
+/* Buttons and shop links look like boards, too */
+.knopf { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 2px 1.375rem 0; background: var(--mennige); color: #fff; font: 600 1.1875rem/1.15 "Barlow", Arial, sans-serif; text-decoration: none; }
+.knopf:hover { background: #a32812; }
+.laeden { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem .75rem; margin-top: 1.625rem; font: 500 1.0625rem/1.35 "Barlow", Arial, sans-serif; }
+.laeden p { flex: 1 0 100%; }
+.laeden a { display: inline-flex; align-items: center; min-height: 3rem; padding: 2px 1rem 0; background: #fff; border: 2px solid #111; color: #111; font-weight: 600; font-size: 1.125rem; text-decoration: none; white-space: nowrap; }
+.laeden a:hover { background: #111; color: #fff; }
+.auch { display: flex; flex-wrap: wrap; gap: 0 1.625rem; margin-top: .625rem; }
+.weiter { display: inline-block; padding: .5rem 0; font: 600 1.125rem/1.3 "Barlow", Arial, sans-serif; }
+
+/* 1. Opening */
+.auftakt { padding-top: .75rem; padding-bottom: clamp(5.625rem, 11vw, 10.625rem); }
+.auftakt .innen { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.75rem); align-items: center; max-width: none; margin-right: calc(var(--rand) * -1); padding-left: max(0px, calc((100vw - 71.25rem) / 2 - var(--rand))); }
+.auftakt .worte { container-type: inline-size; }
+.auftakt h1 { font-size: clamp(2.25rem, 5vw, 5.5rem); font-size: clamp(2.125rem, min(11.7cqi, 11.2vh), 5.75rem); }
+.auftakt .text { max-width: 30em; margin-top: clamp(1rem, 3vh, 1.625rem); font-size: clamp(1.1875rem, min(1.75vw, 3.2vh), 1.4375rem); }
+.auftakt .tun { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem 1.625rem; margin-top: clamp(1rem, 3.4vh, 1.875rem); }
+.auftakt figure { position: relative; }
+.auftakt figure img { width: 100%; max-height: 78vh; object-fit: cover; object-position: 50% 22%; }
+.auftakt .tafel { position: absolute; left: clamp(-2.875rem, -2.8vw, -1rem); bottom: clamp(-2.875rem, -3vw, -1.5rem); padding: .02em .24em .13em; font-size: clamp(4.75rem, 10.4vw, 9.875rem); }
+
+/* 2. Rheinkinder */
+.dialog { display: grid; gap: .5em; max-width: 21em; font-size: clamp(1.6875rem, 3.5vw, 2.875rem); font-weight: 600; line-height: 1.18; }
+.dialog p:last-child { margin-left: 1.6em; }
+.dialog .luecke { font-weight: 400; font-size: .6em; }
+.dialog + .weiter { margin-top: 1.125rem; }
+.buch { display: grid; grid-template-columns: minmax(0, 18.125rem) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start; }
+.rheinkinder .buch { margin-top: clamp(4rem, 8vw, 6.875rem); }
+.buch > div { container-type: inline-size; }
+.buch h2 { font-size: clamp(2.125rem, 4.6vw, 4.25rem); font-size: clamp(2rem, 14cqi, 4.25rem); }
+.buch .vorspann { margin-top: 1rem; font-size: 1.18em; font-weight: 600; line-height: 1.35; }
+.buch .vorspann + p { margin-top: .75rem; }
+.stimme { margin-top: 1.5rem; }
+.stimme blockquote { font-size: 1.32em; font-style: italic; line-height: 1.3; }
+.stimme figcaption { margin-top: .375rem; font: 500 1rem/1.4 "Barlow", Arial, sans-serif; }
+
+/* 3. Palau, the detour */
+.palau { z-index: 3; padding-block: clamp(4rem, 8vw, 7.5rem); background: var(--tiefsee); color: #fff; }
+.palau :focus-visible { outline-color: #fff; }
+.palau .innen { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 1.5rem; }
+.palau .zitat { grid-column: 1 / 9; grid-row: 1; align-self: end; padding-bottom: 2.125rem; font-size: clamp(1.6875rem, 3.2vw, 2.75rem); font-weight: 600; line-height: 1.16; }
+.zus { white-space: nowrap; }
+.palau .delfin { grid-column: 9 / 13; grid-row: 1; align-self: end; }
+.palau .haus { grid-column: 1 / 7; grid-row: 2; display: flex; flex-direction: column; gap: .5rem; margin-left: calc(max(var(--rand), (100vw - 71.25rem) / 2) * -1); }
+.palau .haus img, .palau .delfin img { width: 100%; }
+.palau .haus img { flex: 1 1 18.75rem; height: 18.75rem; min-height: 0; object-fit: cover; }
+.palau .text { grid-column: 7 / 13; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) 9.375rem; gap: 0 1.75rem; padding: 2.5rem 0 0 1.25rem; }
+.palau .kopf { grid-column: 1; container-type: inline-size; }
+.palau h2 { font-size: clamp(1.875rem, 4vw, 3.5rem); font-size: clamp(1.6875rem, 16.4cqi, 3.5rem); }
+.palau .rest { grid-column: 1 / -1; margin-top: 1.125rem; }
+.palau .vorspann { margin-top: .875rem; font-weight: 600; line-height: 1.35; }
+.palau .rest p + p { margin-top: .75rem; }
+.palau .laeden a { border-color: #fff; }
+.palau .laeden a:hover { background: var(--tiefsee); color: #fff; }
+
+/* 4. Krimis */
+.krimis .innen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.25rem clamp(1.75rem, 4vw, 3.5rem); align-items: start; }
+.krimis h2 { grid-column: 1 / -1; font-size: clamp(2.0625rem, 4.3vw, 3.625rem); line-height: 1.07; }
+.cover { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem 1.125rem; }
+.cover img { width: 100%; aspect-ratio: 480 / 738; object-fit: cover; }
+.cover .laeden { margin-top: .875rem; }
+
+/* 5. Kurzgeschichten */
+.anfaenge { margin: 2.125rem 0 0; padding: 0; list-style: none; }
+.anfaenge a { display: grid; grid-template-columns: minmax(0, 11.5em) minmax(0, 1fr); gap: .25rem 1.875rem; padding: 1.0625rem 0 .9375rem; border-top: 1px solid var(--tinte); text-decoration: none; }
+.anfaenge li:last-child a { border-bottom: 1px solid var(--tinte); }
+.anfaenge b { font: 600 1.1875rem/1.4 "Barlow", Arial, sans-serif; }
+.anfaenge span { font-size: 1.16em; line-height: 1.35; }
+.anfaenge a:hover b { text-decoration: underline; }
+.geschichten .vorspann { max-width: 30em; margin-top: 1rem; }
+.baende { display: grid; grid-template-columns: repeat(4, minmax(0, 9.875rem)); gap: 1.375rem clamp(1rem, 2.4vw, 1.875rem); margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.baende a { display: block; font: 600 1.125rem/1.3 "Barlow", Arial, sans-serif; text-decoration: none; overflow-wrap: anywhere; }
+.baende img { width: 100%; margin-bottom: .625rem; }
+.baende a:hover span { text-decoration: underline; }
+.geschichten .hin { margin-top: 3rem; font-size: 1.18em; font-weight: 600; }
+.geschichten .hin + .anfaenge { margin-top: 1rem; }
+
+/* 6. Logbuch */
+.log { display: grid; align-items: baseline; grid-template-columns: max-content minmax(0, 1fr); gap: .75rem 1.875rem; max-width: 47.5rem; margin-top: 1.875rem; }
+.log dt { font: 600 1.5rem/1.32 "Barlow", Arial, sans-serif; }
+.log dd { font-size: 1.05em; }
+.logbuch .vorspann { max-width: 27em; margin-top: 1rem; }
+.logbuch .nachtrag { max-width: 33em; margin-top: 1.625rem; }
+
+/* 7. Über mich */
+.ich .innen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.875rem, 5vw, 4.75rem); align-items: center; }
+.ich figure { position: relative; }
+.ich figure img { width: 100%; }
+.ich .tafel { position: absolute; right: clamp(-2.75rem, -3vw, -.875rem); bottom: -1.5rem; padding: .02em .24em .13em; font-size: clamp(4rem, 7.4vw, 7rem); }
+.ich h2 { font-size: clamp(2.125rem, 4.2vw, 3.625rem); }
+.ich p { margin-top: 1.125rem; }
+
+/* 8. The river takes over the page */
+.muendung { z-index: 2; margin-top: clamp(2.5rem, 6vw, 5.625rem); padding-top: clamp(4.375rem, 8vw, 7.5rem); padding-bottom: 2.5rem; background: var(--wasser); border-radius: 50% 50% 0 0 / clamp(2.5rem, 6vw, 5.625rem) clamp(2.5rem, 6vw, 5.625rem) 0 0; }
+.zwei > div { scroll-margin-top: 6.25rem; }
+.zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(1.875rem, 6vw, 5.625rem); }
+.zwei h2 { font-size: clamp(1.875rem, 3.3vw, 2.75rem); line-height: 1.1; }
+.zwei p { margin-top: 1rem; }
+.post { font-size: clamp(1.3125rem, 2.1vw, 1.6875rem); font-weight: 600; overflow-wrap: anywhere; }
+.fuss { display: flex; flex-wrap: wrap; gap: 0 1.625rem; margin-top: 4.375rem; padding-top: .875rem; border-top: 1px solid var(--tinte); font: 500 1.0625rem/1.4 "Barlow", Arial, sans-serif; }
+.fuss a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (max-width: 1020px) {
+  .leiste { gap: 0 .875rem; }
+  .menue { gap: 0; }
+  .menue a { padding: 0 .5rem; font-size: 1.125rem; }
+  .stand { min-width: 5.5rem; }
+  .regal { grid-template-columns: repeat(5, 6.75rem); gap: 1rem; padding: 1.25rem 1.25rem .875rem; }
+  .regal a { font-size: .875rem; }
+  .regal img { height: 10.1875rem; }
+  .buch { grid-template-columns: minmax(0, 13.75rem) minmax(0, 1fr); }
+  .laeden.vier { display: grid; grid-template-columns: repeat(2, minmax(0, 10.625rem)); }
+  .laeden.vier p { grid-column: 1 / -1; }
+  .laeden.vier a { justify-content: center; }
+  .palau .zitat { grid-column: 1 / -1; }
+  .palau .delfin { display: none; }
+  .palau .haus { grid-column: 1 / -1; flex-direction: row; margin-inline: calc(var(--rand) * -1); }
+  .palau .haus img { flex: 1 1 0; width: 50%; height: auto; aspect-ratio: 4 / 3; }
+  .palau .text { grid-column: 1 / -1; grid-row: 3; grid-template-columns: minmax(0, 1fr) 10.625rem; gap: 0 2.125rem; padding: 2.5rem 0 0; }
+  .krimis .innen { grid-template-columns: minmax(0, 1fr); }
+  .krimis .cover { max-width: 27.5rem; }
+  .ich .innen { gap: 2.5rem; }
+}
+
+/* Phone: name and board on top, the menu at the bottom where the thumb is */
+@media (max-width: 760px) {
+  :root { --strom: clamp(2rem, 10.6vw, 3.5rem); --ufer: calc(var(--strom) + 1.1rem - var(--rand)); }
+  .flussname { display: none; }
+  body { font-size: 1.15625rem; padding-bottom: var(--unten, calc(3.75rem + env(safe-area-inset-bottom))); }
+  .leiste { min-height: 4.125rem; }
+  .name { font-size: 1.4375rem; }
+  .stand { min-width: 5.125rem; }
+  .stand .tafel { min-width: 4.25rem; font-size: 1.5625rem; }
+  .stand .wort { font-size: 1.125rem; }
+  .stand span:last-child { margin-top: .25rem; font-size: .8125rem; }
+  .menue { position: fixed; inset: auto 0 0 0; z-index: 30; justify-content: space-around; gap: 0; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--tinte); color: #fff; }
+  .menue a { flex: 1 0 auto; justify-content: center; min-height: 3.5rem; padding: 0 .3125rem 3px; font-size: clamp(.9375rem, 4.4vw, 1.125rem); border-bottom: 0; border-top: 3px solid transparent; }
+  .menue a:hover, .menue a[aria-expanded="true"] { border-top-color: #ff8f78; }
+  .menue a[aria-current="true"] { border-top-color: #fff; }
+  .regal { position: fixed; inset: auto 0 var(--unten, calc(3.625rem + env(safe-area-inset-bottom))) 0; z-index: 29; grid-template-columns: minmax(0, 1fr); gap: 0; max-height: calc(100vh - var(--unten, 3.75rem)); overflow-y: auto; padding: .5rem 1.25rem .625rem; border-width: 2px 0 0; }
+  .regal a { flex-direction: row; align-items: center; min-height: 4rem; font-size: 1.125rem; border-bottom: 1px solid #c9c9c9; }
+  .regal img { width: 2.125rem; height: 3.1875rem; }
+  .regal .alles { padding: 0; border: 0; }
+  .regal .alles a { border: 0; }
+
+  section { padding-block: max(4rem, calc(1.6rem + var(--strom))); }
+  .auftakt { padding-top: .75rem; padding-bottom: 7.75rem; }
+  .auftakt .innen { grid-template-columns: minmax(0, 1fr); gap: 3.125rem; padding-left: 0; }
+  .auftakt .worte { margin-right: var(--rand); }
+  .auftakt h1 { font-size: 10.4vw; font-size: clamp(1.875rem, 11.8cqi, 4rem); }
+  .auftakt figure { order: -1; margin-left: calc(var(--rand) * -1); }
+  .auftakt figure img { max-height: 46vh; max-height: 46svh; min-height: 15rem; object-position: 50% 26%; }
+  .auftakt .tafel { left: auto; right: 1.25rem; bottom: -1.875rem; font-size: 4.75rem; }
+  .ufer-links .innen { padding-left: var(--ufer); }
+  .ufer-rechts .innen { padding-right: var(--ufer); }
+  .dialog p:last-child { margin-left: .8em; }
+  .buch { grid-template-columns: minmax(0, 1fr); }
+  .buch > a { width: 62%; max-width: 16.25rem; }
+  .palau .innen { display: block; }
+  .palau .haus, .palau .delfin { margin: 0 calc(var(--rand) * -1); }
+  .palau .haus .insel { display: none; }
+  .palau .haus img { width: 100%; }
+  .palau .text { grid-template-columns: minmax(0, 1fr) clamp(4.75rem, 24vw, 8.125rem); gap: 0 1.125rem; padding: 2.125rem 0 0; }
+  .baende { grid-template-columns: repeat(2, minmax(0, 8.25rem)); }
+  .anfaenge a { grid-template-columns: minmax(0, 1fr); }
+  .log { gap: .625rem 1.125rem; }
+  .log dt { font-size: 1.3125rem; }
+  .ich .innen { grid-template-columns: minmax(0, 1fr); }
+  .ich .tafel { right: .75rem; }
+  .zwei { grid-template-columns: minmax(0, 1fr); }
+  .fuss { margin-top: 3rem; }
+}
+/* Phone held sideways: the bars give way to the text */
+@media (max-height: 480px) {
+  .leiste { min-height: 3.375rem; }
+  .stand { flex-direction: row; gap: .5625rem; min-width: 0; }
+  .stand .tafel { min-width: 3.75rem; font-size: 1.375rem; }
+  .stand .wort { font-size: 1rem; }
+  .stand span:last-child { margin-top: 0; }
+  .auftakt .innen { align-items: start; }
+}
+@media (max-height: 480px) and (max-width: 760px) {
+  .leiste { position: relative; }
+  .menue a { min-height: 2.875rem; }
+}
+@media (max-height: 480px) and (min-width: 560px) and (max-width: 760px) {
+  .auftakt .innen { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; }
+  .auftakt .worte { margin-right: 0; }
+  .auftakt figure { order: 0; margin-left: 0; }
+  .auftakt figure img { min-height: 0; max-height: 74vh; }
+  .auftakt h1 { font-size: clamp(1.75rem, 11.7cqi, 3rem); }
+  .auftakt .tafel { right: auto; left: -.75rem; bottom: -1.25rem; font-size: 3.5rem; }
+}
+/* Small tablets and unfolded phones */
+@media (min-width: 560px) and (max-width: 760px) {
+  .buch { grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 1.625rem; }
+  .buch > a { width: auto; }
+  .baende { grid-template-columns: repeat(4, minmax(0, 8.25rem)); }
+  .ich .innen { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.75rem; }
+  .ich .tafel { font-size: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Where the river runs. The script draws it through these points. */
+.lotse.links { left: clamp(.375rem, 8vw, 7.375rem); }
+.lotse.rechts { right: clamp(.375rem, 8vw, 7.375rem); }
+.lotse.oben { top: clamp(7.5rem, 15vw, 11.875rem); }
+.lotse.unten { bottom: clamp(7.5rem, 15vw, 11.875rem); }
+.lotse.start { right: 24%; bottom: clamp(7.5rem, 19vw, 16.25rem); }
+.lotse.ende { left: 50%; top: 3.125rem; }
+@media (max-width: 760px) {
+  .lotse.start { right: -2.125rem; bottom: 14.75rem; }
+  .lotse.links { left: calc(var(--strom) * .5 + .125rem); }
+  .lotse.rechts { right: calc(var(--strom) * .5 + .125rem); }
+}
+@media (min-width: 1400px) { .lotse.links { left: calc((100vw - 71.25rem) / 2); } .lotse.rechts { right: calc((100vw - 71.25rem) / 2); } }
+
+/* ---------- All pages except the start page ---------- */
+.unterseite { min-height: calc(100vh - 4.75rem); min-height: calc(100svh - 4.75rem); display: flex; flex-direction: column; }
+.blatt { flex: 1 0 auto; padding-top: clamp(2.375rem, 5vw, 4.75rem); padding-bottom: clamp(9.375rem, 15vw, 13.125rem); }
+.blatt .innen { container-type: inline-size; }
+.blatt h1 { max-width: 15em; font-size: clamp(2.125rem, 5.4vw, 4.5rem); font-size: clamp(1.9375rem, 8.6cqi, 4.5rem); overflow-wrap: break-word; }
+.lotse.quelle { top: -5.625rem; }
+.muendung.schmal { padding-top: clamp(3.5rem, 6vw, 5.25rem); padding-bottom: 1.625rem; margin-top: 0; }
+.muendung.schmal .fuss { margin-top: 0; padding-top: 0; border-top: 0; }
+
+.inhalt { margin-top: clamp(1.625rem, 3.4vw, 2.875rem); }
+.inhalt > * + *, .lesen > * + *, .recht > * + *, .buch > div > * + * { margin-top: .85em; }
+.inhalt h2 { max-width: 17em; margin-top: 1.5em; font-size: clamp(1.6875rem, 3.4vw, 2.625rem); line-height: 1.1; }
+.inhalt h2:first-child { margin-top: 0; }
+.inhalt h2, .inhalt h3 { overflow-wrap: anywhere; }
+.inhalt h2 a { text-decoration: none; }
+.inhalt h2 a:hover { text-decoration: underline; }
+.inhalt h3 { margin-top: 1.4em; font-size: 1.15em; line-height: 1.25; }
+.inhalt ul { padding-left: 1.2em; }
+.inhalt .laeden { margin-top: 1.625rem; }
+.inhalt .auch { gap: 0 1.625rem; margin-top: 1.125rem; font: 600 1.125rem/1.3 "Barlow", Arial, sans-serif; }
+.inhalt .auch a { display: inline-flex; align-items: center; min-height: 2.75rem; font: inherit; }
+.inhalt .lesen + .auch, .inhalt .recht + .auch { margin-top: 2.2em; }
+.inhalt .vorspann { max-width: 30em; font-size: 1.18em; font-weight: 600; line-height: 1.35; }
+.inhalt .klein-gedruckt { font: 500 1rem/1.4 "Barlow", Arial, sans-serif; }
+.lesen { max-width: 33em; font-size: clamp(1.1875rem, 1.6vw, 1.34375rem); line-height: 1.62; }
+.lesen h2 { font-size: clamp(1.5625rem, 2.7vw, 2.125rem); }
+.recht { max-width: 36em; font-variant-numeric: lining-nums; }
+.recht address { font-size: 1.15em; font-style: normal; line-height: 1.45; }
+.recht h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+.recht a, .lesen a { overflow-wrap: anywhere; }
+.satz { color: #1d586b; font-weight: 600; }
+.mitlesen { display: grid; grid-template-columns: minmax(0, 33em) minmax(0, 13.75rem); justify-content: space-between; gap: 2.5rem clamp(1.875rem, 6vw, 5.625rem); align-items: start; }
+.mitlesen .lesen { max-width: none; }
+.nebenbei { position: sticky; top: 6.875rem; margin: 0 !important; }
+.nebenbei img { width: 100%; }
+.nebenbei .auch { flex-direction: column; margin-top: .75rem; }
+.datum { margin-bottom: .875rem; font: 500 1.125rem/1.3 "Barlow", Arial, sans-serif; }
+
+/* A book with its cover */
+.inhalt .buch { grid-template-columns: minmax(0, 16.875rem) minmax(0, 1fr); }
+.inhalt .buch + .buch { margin-top: clamp(3.375rem, 7vw, 5.625rem); }
+.inhalt .buch > p img { width: 100%; }
+.inhalt .buch > div { max-width: 34em; }
+.inhalt .buch > div > :first-child { margin-top: 0; }
+.inhalt .buch h2 { font-size: clamp(1.6875rem, 3.2vw, 2.5rem); }
+.inhalt .buch.duo { grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); align-items: end; }
+
+/* Kurzes aus der Kiste */
+.kiste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem clamp(1.5rem, 4vw, 3.5rem); }
+.kiste > div { display: grid; grid-template-columns: minmax(0, 9.375rem) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 1.375rem; margin: 0; }
+.kiste > div > p:first-child { grid-row: 1 / 3; }
+.kiste h2 { margin: 0; font-size: clamp(1.4375rem, 2.2vw, 1.75rem); line-height: 1.12; }
+.kiste h2 + p { margin-top: .625rem; }
+.kiste img { width: 100%; }
+.inhalt .anfaenge { max-width: 53.75rem; margin-top: 1.5rem; padding: 0; }
+
+/* Text on the left, picture on the right */
+.paar { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.875rem, 5vw, 4.75rem); align-items: start; }
+.paar > * { margin: 0; }
+.paar > div { max-width: 32em; }
+.paar .post { margin-top: 1em; }
+.paar figure img { width: 100%; }
+.paar .zeichnung { max-width: 20.625rem; }
+.paar figcaption { margin-top: .5rem; font: 500 1rem/1.4 "Barlow", Arial, sans-serif; }
+.mit-tafel { position: relative; }
+.mit-tafel .tafel { position: absolute; left: clamp(-2.5rem, -2.6vw, -.75rem); bottom: -1.5rem; padding: .02em .24em .13em; font-size: clamp(3.75rem, 7vw, 6.5rem); }
+
+.werke { max-width: 62.5rem; columns: 2 20em; column-gap: 3.5rem; }
+.werke > p { margin: 0 0 1.1em; break-inside: avoid; }
+.seitenliste, .seitenliste ul { list-style: none; }
+.inhalt .seitenliste { padding: 0; }
+.seitenliste a { display: inline-block; padding: .3125rem 0; }
+
+/* Blog */
+.vorschau { display: grid; grid-template-columns: minmax(0, 16.25rem) minmax(0, 1fr); gap: clamp(1.375rem, 3.5vw, 2.75rem); max-width: 56.25rem; }
+.vorschau.ohne-bild { grid-template-columns: minmax(0, 1fr); }
+.vorschau h2 { margin-top: 0; }
+.vorschau p + *, .vorschau h2 + p { margin-top: .6em; }
+.vorschau-bild img { width: 100%; aspect-ratio: 1088 / 1180; object-fit: cover; object-position: 50% 42%; }
+.beitrag-info { font: 500 1.0625rem/1.3 "Barlow", Arial, sans-serif; }
+
+/* Pictures */
+.breit img { width: 100%; }
+.galerie { display: grid; gap: .625rem; }
+.galerie br { display: none; }
+.galerie img { width: 100%; cursor: zoom-in; }
+.quadrate { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(3rem, 6vw, 5rem) !important; }
+.fotos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.inhalt .fotos + .fotos { margin-top: 1.625rem; }
+.fotos img { flex: 4 1 30%; width: auto; min-width: 0; max-width: 49.5%; aspect-ratio: 4 / 3; object-fit: cover; }
+.fotos img.hoch { flex: 2.25 1 17%; max-width: 27.5%; aspect-ratio: 3 / 4; }
+.grossbild { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6, 34, 38, .95); }
+.grossbild[open] { display: grid; place-items: center; }
+.grossbild img { max-width: 94vw; max-height: 90vh; }
+.grossbild button { position: absolute; width: 3.125rem; height: 3.125rem; border: 2px solid #111; background: #fff; color: #111; font: 600 1.75rem/1 "Barlow", Arial, sans-serif; cursor: pointer; }
+.zurueck-pfeil { left: .75rem; top: calc(50% - 1.5625rem); }
+.weiter-pfeil { right: .75rem; top: calc(50% - 1.5625rem); }
+.schliessen { right: .75rem; top: .75rem; }
+.video { max-width: 47.5rem; margin-top: 3em !important; }
+.video button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+.video button img { width: 100%; }
+.video button::before { content: "Film ab"; position: absolute; left: 0; bottom: 0; padding: .875rem 1.375rem .8125rem; background: var(--mennige); color: #fff; font: 600 1.1875rem/1.15 "Barlow", Arial, sans-serif; }
+.video button:hover::before { background: #a32812; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.video figcaption { margin-top: .625rem; font: 500 1rem/1.45 "Barlow", Arial, sans-serif; }
+
+/* The Palau pages lie under water: no Rhine here */
+.unterwasser { background: var(--tiefsee); color: #fff; }
+.unterwasser :focus-visible { outline-color: #fff; }
+.unterwasser .laeden a { border-color: #fff; }
+.unterwasser .laeden a:hover { background: var(--tiefsee); color: #fff; }
+.unterwasser .muendung { color: var(--tinte); }
+.unterwasser .muendung :focus-visible { outline-color: var(--mennige); }
+
+@media (max-width: 1020px) {
+  .inhalt .buch { grid-template-columns: minmax(0, 13.125rem) minmax(0, 1fr); }
+  .kiste { grid-template-columns: minmax(0, 1fr); gap: 2.125rem; }
+}
+@media (max-width: 760px) {
+  .unterseite { min-height: calc(100vh - 7.875rem); min-height: calc(100svh - 7.875rem); }
+  .blatt h1 { font-size: 9.6vw; font-size: clamp(1.8125rem, min(11.4cqi, 14vh), 3.75rem); }
+  .inhalt .buch, .inhalt .buch.duo { grid-template-columns: minmax(0, 1fr); }
+  .inhalt .buch > p:first-child { width: 62%; max-width: 16.25rem; }
+  .kiste > div { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr); gap: 0 1rem; }
+  .paar { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .paar .zeichnung { max-width: 15rem; }
+  .mit-tafel .tafel { left: auto; right: .75rem; font-size: 4.25rem; }
+  .vorschau { grid-template-columns: minmax(0, 1fr); }
+  .vorschau-bild { max-width: 21.25rem; }
+  .mitlesen { grid-template-columns: minmax(0, 1fr); }
+  .nebenbei { position: static; }
+  .nebenbei img { max-width: 10.625rem; }
+  .quadrate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fotos img { flex-basis: 40%; }
+  .fotos img.hoch { flex-basis: 22%; max-width: 36%; }
+  .inhalt h2, .inhalt h3 { hyphens: auto; }
+}
+@media (min-width: 560px) and (max-width: 760px) {
+  .inhalt .buch, .inhalt .buch.duo { grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); }
+  .inhalt .buch > p:first-child { width: auto; }
+  .paar { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.75rem; }
+  .mit-tafel .tafel { font-size: 3.25rem; }
+  .vorschau { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+  .quadrate { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+  .kiste > div { grid-template-columns: minmax(0, 5.25rem) minmax(0, 1fr); gap: 0 .875rem; }
+  .kiste h2 { font-size: 1.3125rem; }
+}
+
+/* ---------- Bibliographie: bookcases like in a ship's cabin ----------
+   One em inside a row is a twentieth of the compartment, so every shelf looks the same on every screen. */
+.vorlagen { position: absolute; }
+.bord { --holz: #9a5b34; --holz-hell: #bd7f50; --holz-dunkel: #6d3c1f; --wand: #10505a; --messing: #d9ae4a; }
+.bord:first-of-type { padding-top: clamp(2.375rem, 5vw, 4.75rem); }
+.bord h1 { font-size: clamp(2rem, min(7.6vw, 14vh), 4.5rem); }
+.bord .vorspann { max-width: 30em; margin-top: 1rem; font-size: 1.18em; font-weight: 600; line-height: 1.35; }
+.bord .vorspann + h2 { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.bord h2 { font-size: clamp(1.875rem, 4.4vw, 3.25rem); }
+.bord .dazu { max-width: 34em; margin-top: .75rem; }
+.schrank { position: relative; margin: .875rem .375rem 1.125rem; padding: .625rem; background: linear-gradient(90deg, var(--holz-hell) 0 .125rem, transparent .125rem calc(100% - .25rem), var(--holz-dunkel) calc(100% - .25rem)), var(--holz); }
+.schrank::before, .schrank::after { content: ""; position: absolute; }
+.schrank::before { inset: auto -.375rem 100%; height: .875rem; background: linear-gradient(var(--holz-hell) 0 .1875rem, var(--holz) .1875rem .625rem, var(--holz-dunkel) .625rem); }
+.schrank::after { inset: 100% -.1875rem auto; height: 1rem; background: linear-gradient(var(--holz-dunkel) 0 .25rem, var(--holz) .25rem); }
+/* What stands on top of a bookcase */
+.obenauf { display: block; width: calc(var(--b) * 1em); height: calc(var(--h) * 1em); margin: 1rem 7% 0 auto; font-size: clamp(.5625rem, 1.15vw, .9375rem); }
+@media (min-width: 761px) {
+  .bord .dazu { max-width: min(27em, 62%); }
+  .obenauf { margin-top: calc(var(--h) * -1em + 4.25rem); }
+}
+.faecher { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 40%)), 1fr)); gap: 1.125rem .625rem; padding-bottom: .5rem; }
+.fach { position: relative; container-type: inline-size; background: linear-gradient(rgba(3, 26, 31, .42) 0 .375rem, transparent .375rem), linear-gradient(90deg, rgba(3, 26, 31, .3) 0 .3125rem, transparent .3125rem), repeating-linear-gradient(90deg, transparent 0 2.625rem, rgba(3, 26, 31, .2) 2.625rem 2.75rem), var(--wand); box-shadow: 0 .1875rem 0 var(--holz-hell); }
+.reihe { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: .14em; height: 17em; margin: 0; padding: 0 .4em; list-style: none; font-size: .9375rem; font-size: min(4.9cqi, 1.5rem); }
+.flach .reihe { height: 12em; }
+.reihe li { display: flex; flex: none; }
+.reihe a { position: relative; display: block; text-decoration: none; transition: transform .18s ease-out; }
+.reihe a:hover, .reihe a:focus-visible { transform: translateY(-.55em); }
+.reihe a:focus-visible { outline-color: #fff; outline-offset: 2px; }
+.bild, .umschlag, .ruecken, .reihe .vorn { width: calc(var(--b) * 1em); height: calc(var(--h) * 1em); }
+.bild { display: block; }
+.deko { margin: 0 .25em; }
+.lehnt { margin: 0 .1em 0 .9em; }
+.lehnt .bild { transform: rotate(-9deg); transform-origin: 50% 100%; }
+.katze { margin: 0 .1em 0 .7em; }
+.katze .bild { position: relative; z-index: 2; margin-bottom: -3.4em; }
+.schief { margin: 0 0 0 1.7em; }
+.schief a { transform: rotate(-7deg); transform-origin: 0 100%; }
+.schief a:hover, .schief a:focus-visible { transform: rotate(-7deg) translateY(-.55em); }
+
+/* Brass rail in front of the books: at sea nothing falls off the shelf */
+.stange::after { content: ""; position: absolute; inset: auto 0 2.1em; height: .4em; background: linear-gradient(#f4dd9b 0 30%, var(--messing) 30% 72%, #94701f 72%); box-shadow: 0 .16em 0 rgba(3, 26, 31, .28); pointer-events: none; }
+.stange::before { content: ""; position: absolute; inset: auto .1em 0; z-index: 1; height: 2.5em; background: linear-gradient(var(--messing), #94701f) 0 0 / .42em 100% no-repeat, linear-gradient(var(--messing), #94701f) 100% 0 / .42em 100% no-repeat; pointer-events: none; }
+.schild { position: absolute; left: 50%; top: 100%; z-index: 3; transform: translate(-50%, -.0625rem); padding: .1875rem .625rem .25rem; background: #fbf7ea; border: 1px solid #94701f; color: #111; font: 600 .8125rem/1 "Barlow", Arial, sans-serif; white-space: nowrap; }
+
+/* Red bookmark: there is something to read on this website */
+.lesbar::before { content: ""; position: absolute; left: 58%; top: -1.05em; z-index: -1; width: .72em; height: 2.2em; background: linear-gradient(90deg, #e2543b 0 .16em, #c4341c .16em); clip-path: polygon(0 .34em, 50% 0, 100% .34em, 100% 100%, 0 100%); }
+.reihe li { isolation: isolate; }
+
+/* Covers, spines, magazines */
+.umschlag { box-shadow: .3em 0 0 rgba(3, 26, 31, .3); }
+.umschlag img { width: 100%; height: 100%; object-fit: cover; }
+.reihe .umschlag { margin: 0 .22em; }
+.ruecken { display: flex !important; flex-direction: column; align-items: center; padding: .6em 0 .5em; background: linear-gradient(90deg, rgba(255, 255, 255, .22) 0 .2em, transparent .2em calc(100% - .28em), rgba(0, 0, 0, .2) calc(100% - .28em)), var(--f); color: var(--s); border-radius: .16em .16em 0 0; box-shadow: .22em 0 0 rgba(3, 26, 31, .24); }
+.ruecken .zeichen, .ruecken .ziffer { flex: none; width: 1.7em; height: 1.7em; color: var(--a); }
+.zeichen { display: block; fill: currentColor; }
+.ruecken .ziffer { display: grid; place-items: center; height: 1.8em; background: var(--a); color: #14282c; font: 600 1em/1 "Barlow", Arial, sans-serif; }
+.ruecken .titel { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 calc(var(--g) * 1em)/1.03 "Vollkorn", Georgia, serif; letter-spacing: -.005em; text-align: center; white-space: nowrap; }
+.ruecken.kursiv .titel { font-style: italic; }
+.ruecken .jahr { flex: none; height: 2.45em; display: flex; align-items: flex-end; font: 600 .8em/1 "Barlow", Arial, sans-serif; }
+.vorn { display: flex; flex-direction: column; justify-content: space-between; padding: .7em .6em .6em .85em; background: linear-gradient(90deg, rgba(0, 0, 0, .2) 0 .22em, transparent .22em .3em, rgba(255, 255, 255, .2) .3em .38em, transparent .38em), var(--f); color: var(--s); box-shadow: .3em 0 0 rgba(3, 26, 31, .3); }
+.reihe .vorn { display: flex; margin: 0 .2em; }
+.vorn .titel { order: -1; white-space: nowrap; font: 800 calc(var(--g) * 1em)/1.05 "Vollkorn", Georgia, serif; letter-spacing: -.01em; }
+.vorn .zeichen { align-self: center; width: 3.1em; height: 3.1em; color: var(--a); }
+.vorn .fusszeile { padding-top: .35em; border-top: .09em solid var(--a); font: 600 .74em/1.2 "Barlow", Arial, sans-serif; }
+
+/* The crate with the four volumes of "Kurzes aus der Kiste" */
+.in-kiste { width: 9.1em; }
+.band { width: 100%; height: 12.9em; }
+.band img { position: absolute; left: .75em; top: 0; width: 7.6em; height: 9em; object-fit: cover; object-position: 50% 0; }
+.in-kiste:first-child img { transform: rotate(-1.6deg); }
+.in-kiste:last-child img { transform: rotate(1.8deg); }
+.band span { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; height: 4.65em; padding-bottom: 2.45em; background: linear-gradient(#d9a870 0 .14em, #c48f55 .14em 2.05em, #8d5d2f 2.05em 2.16em, rgba(3, 26, 31, .6) 2.16em 2.45em, #d9a870 2.45em 2.59em, #c48f55 2.59em 4.52em, #8d5d2f 4.52em); color: #2b1408; font: 600 1.12em/1 "Barlow", Arial, sans-serif; }
+.in-kiste::before { content: ""; position: absolute; bottom: 0; z-index: 1; width: 1em; height: 5.5em; background: linear-gradient(90deg, #d9a870 0 .14em, #a8743f .14em); pointer-events: none; }
+.in-kiste:last-child::before { margin-left: 8.1em; }
+.reihe:has(.in-kiste) { gap: 0; }
+.in-kiste a:hover, .in-kiste a:focus-visible { transform: none; }
+.in-kiste a img { transition: transform .18s ease-out; }
+.in-kiste a:hover img, .in-kiste a:focus-visible img { transform: translateY(-.55em); }
+
+/* The list of all titles. The cards take their text from here. */
+.liste { margin-top: 3.5rem; }
+.liste summary { display: inline-flex; align-items: center; min-height: 3rem; padding: 2px 1rem 0; background: #fff; border: 2px solid #111; font: 600 1.125rem/1.2 "Barlow", Arial, sans-serif; cursor: pointer; list-style: none; }
+.liste summary::-webkit-details-marker { display: none; }
+.liste summary:hover { background: #111; color: #fff; }
+.eintraege { columns: 2 17em; column-gap: 3rem; margin-top: 1.75rem; }
+.eintrag { break-inside: avoid; padding-bottom: 1.5rem; }
+.eintrag h3 { font-size: 1.12em; line-height: 1.2; }
+.eintrag p, .eintrag ul { margin-top: .3rem; font-size: .95em; line-height: 1.45; }
+.eintrag ul { padding-left: 1.1em; }
+.eintrag .von { font: 500 .85em/1.4 "Barlow", Arial, sans-serif; }
+.eintrag .hin { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font: 600 .9em/1.3 "Barlow", Arial, sans-serif; }
+.eintrag .hin a { display: inline-flex; align-items: center; min-height: 2.25rem; }
+
+/* The card that opens when a book is clicked */
+.karte { width: min(48rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow: hidden; border: 2px solid #111; background: #fff; color: var(--tinte); }
+.karte[open] { display: flex; flex-direction: column; }
+.karte::backdrop { background: rgba(6, 34, 38, .62); }
+.karte .auf { flex: 1 1 auto; display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0 2.25rem; align-items: start; min-height: min(24.5rem, 70vh); padding: 2rem 2rem 1.5rem; overflow-y: auto; overscroll-behavior: contain; }
+.karte .vorschaubild { display: flex; font-size: 1.4rem; }
+.karte .vorschaubild .vorn { width: 10em; height: 15em; font-size: 1em; }
+.karte .vorschaubild .vorn .zeichen { width: 5em; height: 5em; }
+.karte .vorschaubild .vorn .ziffer { align-self: center; color: var(--a); font: 600 5.5em/1 "Barlow", Arial, sans-serif; }
+.karte .vorschaubild .kursiv .titel { font-style: italic; }
+.karte .vorschaubild .umschlag { width: 10em; }
+.karte .vorschaubild .umschlag img { height: auto; }
+.karte .vorschaubild .brett { display: grid; place-items: center; width: 10em; height: 11em; background: #10505a; }
+.karte .vorschaubild .brett svg { width: 8em; height: 7.5em; }
+.karte .eintrag { padding: 0; }
+.karte h3 { padding-right: 2rem; overflow-wrap: anywhere; font-size: 2.25rem; font-weight: 800; line-height: 1.06; letter-spacing: -.01em; text-wrap: balance; }
+.karte .eintrag p, .karte .eintrag ul { margin-top: .85rem; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+.karte .eintrag .unter { margin-top: .4rem; font-weight: 600; line-height: 1.3; }
+.karte .eintrag .darin { font-size: 1.25rem; line-height: 1.35; }
+.karte .eintrag .lesestuecke { margin-top: .35rem; }
+.karte .eintrag .lesestuecke a { display: inline-block; padding: .3rem 0; }
+.karte .eintrag .von { font: 500 1.0625rem/1.45 "Barlow", Arial, sans-serif; }
+.karte .eintrag .hin { gap: .625rem; margin-top: 1.25rem; font: 600 1.0625rem/1.2 "Barlow", Arial, sans-serif; }
+.karte .eintrag .hin a { min-height: 2.875rem; padding: .45rem .9rem .35rem; background: #fff; border: 2px solid #111; text-decoration: none; }
+.karte .eintrag .hin a:hover { background: #111; color: #fff; }
+.karte .leistchen { flex: none; display: flex; justify-content: space-between; border-top: 1px solid #111; }
+.karte button { min-width: 3rem; min-height: 3rem; padding: 2px 1.25rem 0; border: 0; background: none; color: inherit; font: 600 1.0625rem/1 "Barlow", Arial, sans-serif; cursor: pointer; }
+.karte button:hover { background: #111; color: #fff; }
+.karte button:focus-visible { outline-offset: -4px; }
+.karte .zu { position: absolute; right: 0; top: 0; z-index: 2; padding: 0; background: #fff; font-size: 1.75rem; }
+.karte .zu:hover { background: #111; }
+.karte .zu b { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .karte[open] .vorschaubild > * { animation: herausnehmen .34s cubic-bezier(.2, .7, .3, 1); }
+  @keyframes herausnehmen { from { transform: perspective(60rem) rotateY(-78deg) translateY(1.5rem); } }
+}
+@media (max-width: 760px) {
+  .bord h1 { font-size: clamp(1.9375rem, min(9.2vw, 14vh), 3.5rem); }
+  .schrank { margin-inline: .3125rem; padding: .5rem; }
+  .schrank::before { inset-inline: -.3125rem; }
+  .faecher { gap: 1.125rem .5rem; }
+  /* the card slides in from below, title beside the picture, everything else underneath */
+  .karte { width: 100%; max-height: 90vh; max-height: 90dvh; margin: auto 0 0; border-width: 2px 0 0; }
+  .karte .auf { grid-template-columns: 6.5rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 1.125rem; align-content: start; min-height: min(23rem, 60vh); padding: 1.375rem 1.25rem 1.25rem; }
+  .karte .vorschaubild { grid-row: 1 / 4; font-size: .65rem; }
+  .karte .eintrag { display: contents; }
+  .karte .eintrag > * { grid-column: 1 / -1; }
+  .karte .eintrag > h3, .karte .eintrag > .unter, .karte .eintrag > .darin { grid-column: 2; align-self: start; }
+  .karte .eintrag .darin { font-size: 1.125rem; }
+  .karte h3 { padding-right: 0; font-size: clamp(1.1875rem, 5.9vw, 1.75rem); }
+  .karte .leistchen { padding-bottom: env(safe-area-inset-bottom); }
+  .karte .leistchen button { position: static; padding: 2px 1rem 0; font: 600 1.0625rem/1 "Barlow", Arial, sans-serif; }
+  .karte .zu span { display: none; }
+  .karte .zu b { display: inline; }
+}

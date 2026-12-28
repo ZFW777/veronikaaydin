@@ -1,0 +1,7 @@
+{%- for ausgabe in site.data.buecher[include.buch] -%}
+<div class="laeden{% if ausgabe.klasse %} {{ ausgabe.klasse }}{% endif %}">
+{%- if ausgabe.text %}<p>{{ ausgabe.text }}</p>{% endif -%}
+{%- for l in ausgabe.laeden %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor -%}
+</div>
+{%- if ausgabe.auch %}<div class="auch">{% for l in ausgabe.auch %}<a class="weiter" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}</div>{% endif -%}
+{%- endfor -%}

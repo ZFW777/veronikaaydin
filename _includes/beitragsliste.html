@@ -1,0 +1,13 @@
+{%- for beitrag in site.posts -%}
+{%- if include.rubrik == nil or beitrag.rubrik == include.rubrik %}
+<article class="vorschau{% unless beitrag.image %} ohne-bild{% endunless %}">
+{% if beitrag.image %}<a class="vorschau-bild" href="{{ beitrag.url }}"><img src="{{ beitrag.image }}" alt="{{ beitrag.title | escape }}" loading="lazy"></a>{% endif %}
+<div>
+<p class="beitrag-info"><a href="{{ beitrag.rubrik_url }}">{{ beitrag.rubrik }}</a> · {% include datum.html datum=beitrag.date %}</p>
+<h2><a href="{{ beitrag.url }}">{{ beitrag.title }}</a></h2>
+<p>{{ beitrag.teaser }}</p>
+<p><a href="{{ beitrag.url }}">Mehr lesen...</a></p>
+</div>
+</article>
+{%- endif -%}
+{%- endfor %}

@@ -1,0 +1,36 @@
+# Settings for the whole website. GitHub Pages reads this file by itself.
+title: Veronika Aydin
+description: Homepage der Autorin Veronika Aydin
+lang: de
+url: https://www.veronikaaydin.de
+timezone: Europe/Berlin
+permalink: pretty
+
+# Phone number for the Impressum and the privacy page, tax IDs for the Impressum (not needed at the moment).
+# Write between the quotes. An empty line does not appear on the website.
+impressum:
+  telefon: "+49 1573 5234352"
+  umsatzsteuer_id: ""   # USt-IdNr., only if she has one, never the ordinary tax number (Steuernummer)
+  wirtschafts_id: ""    # W-IdNr., only if she has one and no USt-IdNr.
+
+# Use only the layout in this repository, not GitHub's default theme
+theme: null
+
+plugins:
+  - jekyll-sitemap
+
+# Keep the author's quotation marks and dots exactly as typed
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols:
+    hellip: "..."
+    mdash: "---"
+    ndash: "--"
+    laquo: "<<"
+    raquo: ">>"
+    laquo_space: "<< "
+    raquo_space: " >>"
+
+# Files that belong to the repository but not to the website
+exclude:
+  - README.md

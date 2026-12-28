@@ -1,0 +1,63 @@
+---
+layout: default
+title: "Fotos von Palau"
+seo_title: "Fotos von Palau - Veronika Aydin"
+permalink: /krimi/fotos-von-palau/
+bereich: buecher
+palau: true
+description: "Fotos von Veronika Aydins Palau-Reise, die man auch im Roman wiederfinden kann."
+image: /assets/images/fotos-von-palau/palau-34.jpg
+# The photo page, in the same six groups and the same order as on the old website.
+# "alt" describes the picture for blind visitors and search engines. The old website had no descriptions.
+# "hoch: true" marks the upright photos.
+fotos:
+  - - {file: palau-01.jpg, alt: "Flughafengebäude auf Palau"}
+    - {file: palau-02.jpg, alt: "Schild am Flughafen: Airport Terminal Building"}
+  - - {file: palau-03.jpg, alt: "Terrasse mit Palmen am Strand"}
+    - {file: palau-04.jpg, alt: "Blick auf eine Bucht mit Boot"}
+    - {file: palau-05.jpg, alt: "Blick unter einem Palmdach hindurch auf bewachsene Inseln"}
+    - {file: palau-06.jpg, alt: "Dicht bewachsene Insel im Wasser"}
+    - {file: palau-07.jpg, alt: "Holzhaus mit Steg über türkisfarbenem Wasser"}
+    - {file: palau-08.jpg, alt: "Türkisfarbene Lagune zwischen bewachsenen Inseln"}
+    - {file: palau-09.jpg, alt: "Weg am Strand"}
+    - {file: palau-10.jpg, alt: "Strand mit grünen Sonnenschirmen"}
+  - - {file: palau-11.jpg, alt: "Rochen wird am Beckenrand gefüttert"}
+    - {file: palau-12.jpg, alt: "Gelbe Qualle"}
+    - {file: palau-13.jpg, alt: "Nautilus"}
+    - {file: palau-14.jpg, alt: "Großer blaugrüner Fisch dicht unter der Wasseroberfläche"}
+    - {file: palau-15.jpg, alt: "Riesenmuschel mit grün-gelbem Rand"}
+    - {file: palau-16.jpg, alt: "Riesenmuschel mit türkisfarbenem Rand"}
+    - {file: palau-17.jpg, alt: "Geöffnete Riesenmuschel"}
+    - {file: palau-18.jpg, alt: "Muschel im Sand"}
+    - {file: palau-19.jpg, alt: "Mehrere Muscheln im Sand"}
+    - {file: palau-20.jpg, alt: "Leere Schalen von Riesenmuscheln"}
+    - {file: palau-21.jpg, alt: "Rochen im flachen Wasser"}
+    - {file: palau-22.jpg, alt: "Rochen schwimmt davon"}
+    - {file: palau-23.jpg, alt: "Hand im Wasser neben einem Rochen"}
+    - {file: palau-24.jpg, alt: "Rochen an der Wasseroberfläche"}
+    - {file: palau-25.jpg, hoch: true, alt: "Flughund hinter einem Gitter"}
+  - - {file: palau-26.jpg, alt: "Tanzgruppe mit Speeren am Strand in der Abenddämmerung"}
+    - {file: palau-27.jpg, hoch: true, alt: "Modell eines Bai, eines traditionellen Versammlungshauses"}
+    - {file: palau-28.jpg, alt: "Geschnitzte Holztafeln in einem Regal"}
+    - {file: palau-29.jpg, hoch: true, alt: "Geschnitzte Holztafeln und Figuren"}
+    - {file: palau-30.jpg, alt: "Rote Tür mit dem Schild Koror Jail"}
+    - {file: palau-31.jpg, alt: "Schild: Notice, No smoking, no spitting"}
+    - {file: palau-32.jpg, alt: "Souvenirladen"}
+    - {file: palau-33.jpg, alt: "Schnitzereien neben einem Fenster"}
+  - - {file: palau-34.jpg, alt: "Sonnenuntergang über dem Meer"}
+    - {file: palau-35.jpg, alt: "Sonnenuntergang hinter Wolken über dem Meer"}
+    - {file: palau-36.jpg, alt: "Sonnenuntergang am Strand"}
+    - {file: palau-37.jpg, alt: "Abendhimmel über der Küste"}
+  - - {file: palau-38.jpg, alt: "Kielwasser eines Bootes vor bewaldeter Küste"}
+    - {file: palau-39.jpg, alt: "Delfin im türkisfarbenen Wasser"}
+---
+
+<p class="lesen">Hier ein paar Fotos von meiner Palau-Reise. Es ist schon ein bisschen her und die Qualität ist leider nicht so gut. Ich habe die Bilder ausgesucht, die man auch im Buch wiederfinden kann. Viel Spaß beim Zuordnen.</p>
+{% for gruppe in page.fotos %}
+<div class="galerie fotos">
+{%- for foto in gruppe %}
+<img src="/assets/images/fotos-von-palau/{{ foto.file }}" alt="{{ foto.alt }}"{% if foto.hoch %} class="hoch"{% endif %} loading="lazy">
+{%- endfor %}
+</div>
+{% endfor %}
+<p class="auch"><a href="/roman/">Mehr zum Buch</a> <a href="/krimi/leseprobe/">Leseprobe</a></p>

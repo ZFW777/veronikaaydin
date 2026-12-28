@@ -1,0 +1,28 @@
+# Where the books are sold. Change a shop here once, and it changes on the start page and on the book pages.
+rheinkinder:
+  - text: Als Taschenbuch (288 Seiten) bei
+    klasse: vier
+    laeden:
+      - {name: BoD, url: "https://buchshop.bod.de/rheinkinder-veronika-aydin-9783754329566"}
+      - {name: bücher.de, url: "https://www.buecher.de/shop/home/artikeldetails/A1069230512"}
+      - {name: Thalia, url: "https://www.thalia.de/shop/home/artikeldetails/A1069230512"}
+      - {name: Amazon, url: "https://www.amazon.de/dp/3754329561"}
+    auch:
+      - {name: Als E-Book bei Amazon, url: "https://www.amazon.de/Rheinkinder-Roman-Veronika-Aydin-ebook/dp/B0CCQ3T62S"}
+palau:
+  - text: Gebunden (272 Seiten) bei
+    laeden:
+      - {name: BoD, url: "https://buchshop.bod.de/das-geheimnis-von-palau-veronika-aydin-9783734759406"}
+      - {name: bücher.de, url: "https://www.buecher.de/shop/home/artikeldetails/A1055364429"}
+      - {name: Thalia, url: "https://www.thalia.de/shop/home/artikeldetails/A1055364429"}
+    auch:
+      - {name: Als Taschenbuch bei Amazon, url: "https://www.amazon.de/Das-Geheimnis-von-Palau-Roman/dp/1798540088"}
+      - {name: Als E-Book bei Amazon, url: "https://www.amazon.de/Das-Geheimnis-von-Palau-Roman-ebook/dp/B07PGJLSS3"}
+schulsachen:
+  - laeden:
+      - {name: Verlag, url: "https://verlagshaus24.de/schulsachen?number=9783954001408"}
+      - {name: Amazon, url: "https://www.amazon.de/Schulsachen-Elfriedes-erster-Fall-Taunus-Krimi/dp/3954001403"}
+bestattungsfragen:
+  - laeden:
+      - {name: Verlag, url: "https://verlagshaus24.de/bestattungsfragen.-elfriedes-zweiter-fall"}
+      - {name: Amazon, url: "https://www.amazon.de/Bestattungsfragen-Elfriedes-zweiter-Fall-Taunus-Krimi/dp/3954003937"}

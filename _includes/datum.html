@@ -1,0 +1,1 @@
+{%- assign monate = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}{%- assign m = include.datum | date: "%-m" | minus: 1 -%}<time datetime="{{ include.datum | date: '%Y-%m-%d' }}">{{ include.datum | date: "%-d" }}. {{ monate[m] }} {{ include.datum | date: "%Y" }}</time>

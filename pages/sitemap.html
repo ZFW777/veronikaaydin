@@ -1,0 +1,71 @@
+---
+layout: default
+title: "Sitemap"
+seo_title: "Sitemap - Veronika Aydin"
+description: "Alle Seiten der Website von Veronika Aydin auf einen Blick."
+permalink: /sitemap/
+sitemap: false
+# All pages in the order they are listed here
+seiten:
+  - title: Startseite
+    url: /
+  - title: Über mich
+    url: /wer-bin-ich/
+  - title: Rheinkinder
+    url: /rheinkinder/
+  - title: Das Geheimnis von Palau
+    url: /roman/
+    children:
+      - title: Leseprobe
+        url: /krimi/leseprobe/
+      - title: Fotos von Palau
+        url: /krimi/fotos-von-palau/
+  - title: Krimis
+    url: /krimi/
+  - title: Kurzes aus der Kiste
+    url: /kurzes-aus-der-kiste/
+    children:
+      - title: Klaus, der Knappe
+        url: /kurzes-aus-der-kiste/klaus-der-knappe/
+      - title: Meine Freundin Suse
+        url: /kurzes-aus-der-kiste/meine-freundin-suse/
+      - title: kARToffel-Perspektive
+        url: /kurzes-aus-der-kiste/kartoffelperspektive/
+      - title: Kontakt
+        url: /kurzes-aus-der-kiste/kontakt/
+      - title: Klaras Berge
+        url: /kurzes-aus-der-kiste/klaras-berge/
+  - title: Bibliographie
+    url: /bibliographie/
+  - title: "Blog: Eigenwortreich"
+    url: /blog/
+    children:
+      - title: So schreibe ich eben
+        url: /blog/so-schreibe-ich-eben/
+  - title: Kontakt
+    url: /kontakt/
+  - title: Impressum
+    url: /about/
+  - title: Datenschutz
+    url: /j/privacy/
+---
+
+<ul class="seitenliste">
+{%- for eintrag in page.seiten %}
+<li><a href="{{ eintrag.url }}">{{ eintrag.title }}</a>
+{%- if eintrag.children %}
+<ul>
+{%- for unter in eintrag.children %}
+<li><a href="{{ unter.url }}">{{ unter.title }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif -%}
+</li>
+{%- endfor %}
+</ul>
+<h2>Beiträge im Blog</h2>
+<ul>
+{%- for beitrag in site.posts %}
+<li><a href="{{ beitrag.url }}">{{ beitrag.date | date: "%d.%m.%Y" }} - {{ beitrag.title }}</a></li>
+{%- endfor %}
+</ul>

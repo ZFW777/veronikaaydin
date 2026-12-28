@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+{%- assign start = false -%}{%- if page.url == '/' -%}{%- assign start = true -%}{%- endif -%}
+{%- assign beschreibung = page.description | default: page.teaser | default: site.description %}
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.seo_title | default: page.title | escape }}</title>
+<meta name="description" content="{{ beschreibung | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{% if start %}Veronika Aydin, Autorin{% else %}{{ page.title | escape }}{% endif %}">
+<meta property="og:description" content="{{ beschreibung | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}{{ page.image | default: '/assets/images/kinder-auf-dem-schiff.jpg' }}">
+<link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/vollkorn.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/barlow-sc-600.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</head>
+<body id="anfang">
+{%- capture seite %}
+<a class="sprung din" href="#inhalt">Zum Inhalt</a>
+
+<header class="leiste">
+  <a class="name" href="{% if start %}#anfang{% else %}/{% endif %}">{{ site.title }}</a>
+  <nav class="menue" aria-label="Menü">
+    <a href="{% if start %}#rheinkinder{% else %}/rheinkinder/{% endif %}" data-panel aria-expanded="false" aria-controls="regal"{% if page.bereich == 'buecher' %} aria-current="true"{% endif %}>Bücher</a>
+    <a href="{% if start %}#geschichten{% else %}/kurzes-aus-der-kiste/{% endif %}"{% if page.bereich == 'geschichten' %} aria-current="true"{% endif %}>Geschichten</a>
+    <a href="{% if start %}#ueber-mich{% else %}/wer-bin-ich/{% endif %}"{% if page.bereich == 'ich' %} aria-current="true"{% endif %}>Über mich</a>
+    <a href="{% if start %}#blog{% else %}/blog/{% endif %}"{% if page.bereich == 'blog' or page.date %} aria-current="true"{% endif %}>Blog</a>
+    <a href="{% if start %}#kontakt{% else %}/kontakt/{% endif %}"{% if page.bereich == 'kontakt' %} aria-current="true"{% endif %}>Kontakt</a>
+  </nav>
+  <div class="regal" id="regal" hidden>
+    <a href="{% if start %}#rheinkinder{% else %}/rheinkinder/{% endif %}"><img src="/assets/images/rheinkinder-cover.jpg" alt="" width="500" height="750">Rheinkinder</a>
+    <a href="{% if start %}#palau{% else %}/roman/{% endif %}"><img src="/assets/images/das-geheimnis-von-palau-cover.jpg" alt="" width="500" height="750">Das Geheimnis von Palau</a>
+    <a href="{% if start %}#krimis{% else %}/krimi/{% endif %}"><img src="/assets/images/schulsachen-cover.jpg" alt="" width="1237" height="1942">Schulsachen</a>
+    <a href="{% if start %}#krimis{% else %}/krimi/{% endif %}"><img src="/assets/images/bestattungsfragen-cover.jpg" alt="" width="1252" height="1884">Bestattungsfragen</a>
+    <a href="{% if start %}#geschichten{% else %}/kurzes-aus-der-kiste/{% endif %}"><img src="/assets/images/kurzes-aus-der-kiste/krimigeschichten-cover.jpg" alt="" width="641" height="1024">Kurzes aus der Kiste</a>
+    <div class="alles"><a href="/bibliographie/">Bibliographie</a><a href="https://www.amazon.de/B%C3%BCcher-Veronika-Aydin/s?rh=n:186606,p_27:Veronika+Aydin" target="_blank" rel="noopener">Alle Bücher bei Amazon</a></div>
+  </div>
+  <div class="stand" aria-hidden="true">{% if page.palau %}<span class="tafel wort">Palau</span><span>nicht am Rhein</span>{% else %}<span class="tafel" data-km>852</span><span data-ort>Emmerich</span>{% endif %}</div>
+</header>
+
+<main id="inhalt"{% unless start %} class="unterseite{% if page.palau %} unterwasser{% endif %}"{% endunless %}>
+{%- unless page.palau %}
+  <svg class="rhein" aria-hidden="true" focusable="false">
+    <path class="wasser" id="lauf" d=""/>
+    {%- if start %}
+    <text class="flussname"><textPath href="#lauf" startOffset="17%">Rhein</textPath></text>
+    <text class="flussname"><textPath href="#lauf" startOffset="62%">Rhein</textPath></text>
+    {%- endif %}
+    <g id="schiff" visibility="hidden">
+      <path d="M-46 -7 q-26 -3 -46 -11 M-46 7 q-26 3 -46 11" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-44 -9 Q-46 0 -44 9 Q-20 12.500 12 12 Q36 10 50 0 Q36 -10 12 -12 Q-20 -12.500 -44 -9 Z" fill="#c4341c"/>
+      <path d="M-41 -7 Q-42 0 -41 7 Q-18 9.800 12 9.400 Q32 8 43 0 Q32 -8 12 -9.400 Q-18 -9.800 -41 -7 Z" fill="#f4efe2"/>
+      <rect x="-20" y="-7" width="21" height="14" fill="#53636a"/><rect x="4" y="-7" width="21" height="14" fill="#53636a"/>
+      <rect x="-38" y="-6" width="14" height="12" fill="#fff" stroke="#14282c" stroke-width="1.500"/><rect x="-28" y="-4" width="3" height="8" fill="#14282c"/>
+    </g>
+  </svg>
+{%- endunless %}
+{% if start or page.frei %}
+{{ content }}
+{% else %}
+  <section class="blatt{% unless page.palau %} ufer-links{% endunless %}">
+    {%- unless page.palau %}<i class="lotse links quelle"></i><i class="lotse links unten"></i>{% endunless %}
+    <div class="innen">
+      {%- if page.date %}
+      <p class="datum"><a href="{{ page.rubrik_url }}">{{ page.rubrik }}</a>, {% include datum.html datum=page.date %}</p>
+      {%- endif %}
+      <h1>{{ page.ueberschrift | default: page.title }}</h1>
+      <div class="inhalt">
+{{ content }}
+      </div>
+    </div>
+  </section>
+{% endif %}
+{%- unless start %}
+
+  <section class="muendung schmal">
+    <i class="lotse ende"></i>
+    <div class="innen">
+      <!--fuss-->
+    </div>
+  </section>
+{% endunless %}
+</main>
+{% endcapture -%}
+{%- capture fuss %}<footer class="fuss">{% unless start %}
+        <a href="/">Startseite</a>
+        <a href="/kontakt/">Kontakt</a>{% endunless %}
+        <a href="/about/">Impressum</a>
+        <a href="/j/privacy/">Datenschutz</a>
+        <a href="/sitemap/">Sitemap</a>
+        <a href="https://www.youtube.com/watch?v=BbrfY7T6j5Y" target="_blank" rel="noopener">Buchtrailer zu Rheinkinder auf YouTube</a>
+      </footer>{% endcapture -%}
+{%- comment -%} Internal links are written as /page/ everywhere. The next lines make them work on username.github.io/repository as well as on the real domain. {%- endcomment -%}
+{%- capture href %}href="{{ '/' | relative_url }}{% endcapture -%}
+{%- capture src %}src="{{ '/' | relative_url }}{% endcapture -%}
+{{ seite | replace: '<!--fuss-->', fuss | replace: 'href="/', href | replace: 'src="/', src }}
+</body>
+</html>
